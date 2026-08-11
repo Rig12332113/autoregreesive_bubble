@@ -1,0 +1,16 @@
+=================
+model weight
+=================
+*.ckpt
+
+=================
+environment
+=================
+venv/
+
+=================
+dataset
+=================
+bubble_dataset_old/
+sdf_dataset/
+hard_bubble_dataset/

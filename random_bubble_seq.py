@@ -6,7 +6,7 @@ import matplotlib
 import numpy as np
 
 
-matplotlib.use("TkAgg")
+# matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 
 from bubble_generate import bubble
@@ -19,12 +19,12 @@ from sdf import Boundary, Environment, SDF
 # =====================================================================
 
 RANDOM_SEED = 0
-NUM_SCENES = 800
-NUM_PATH = 25
+NUM_SCENES = 100
+NUM_PATH = 250
 
 OUTPUT_DIR = Path("hard_bubble_dataset")
 SDF_GRID_SIZE = 64
-MAX_PATH_ATTEMPTS_PER_ENV = 200
+MAX_PATH_ATTEMPTS_PER_ENV = 400
 
 # Workspace.
 X_MIN = -32.0
@@ -41,7 +41,7 @@ MAX_OBSTACLES = 15
 CIRCLE_PROBABILITY = 0.1
 
 # Circle size.
-MIN_CIRCLE_RADIUS = 3
+MIN_CIRCLE_RADIUS = 0.5
 MAX_CIRCLE_RADIUS = 10
 
 # Rectangle half-extents.

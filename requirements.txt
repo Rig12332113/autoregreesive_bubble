@@ -1,0 +1,6 @@
+attrs==26.1.0
+pathlib==1.0.1
+matplotlib==3.11.1
+numpy==2.4.6
+torch==2.13.0
+flow-matching==1.0.10

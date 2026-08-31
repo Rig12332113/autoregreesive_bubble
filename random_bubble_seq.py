@@ -18,13 +18,13 @@ from sdf import Boundary, Environment, SDF
 # Test configuration
 # =====================================================================
 
-RANDOM_SEED = 0
-NUM_SCENES = 800
-NUM_PATH = 25
+RANDOM_SEED = 10
+NUM_SCENES = 50
+NUM_PATH = 250
 
-OUTPUT_DIR = Path("hard_bubble_dataset")
+OUTPUT_DIR = Path("new_bubble_dataset")
 SDF_GRID_SIZE = 64
-MAX_PATH_ATTEMPTS_PER_ENV = 200
+MAX_PATH_ATTEMPTS_PER_ENV = 500
 
 # Workspace.
 X_MIN = -32.0
@@ -34,11 +34,11 @@ Y_MAX = 32.0
 
 # Random obstacle count.
 MIN_OBSTACLES = 15 #3
-MAX_OBSTACLES = 15  
+MAX_OBSTACLES = 20  
 
 # Probability of generating a circle.
 # The remaining probability generates a rectangle.
-CIRCLE_PROBABILITY = 0.1
+CIRCLE_PROBABILITY = 0.2
 
 # Circle size.
 MIN_CIRCLE_RADIUS = 3
@@ -61,8 +61,8 @@ OBSTACLE_SEPARATION_FACTOR = 0.6 #0.8
 MAX_OBSTACLE_PLACEMENT_ATTEMPTS = 5000
 
 # Start-goal sampling.
-MIN_ENDPOINT_CLEARANCE = 3
-MIN_START_GOAL_DISTANCE = 20 #10.0
+MIN_ENDPOINT_CLEARANCE = 0.5
+MIN_START_GOAL_DISTANCE = 5 #10.0
 ENDPOINT_BOUNDARY_MARGIN = 5
 MAX_START_GOAL_ATTEMPTS = 1000
 
@@ -780,7 +780,7 @@ def main() -> None:
         )
         environment_directory.mkdir(
             parents=True,
-            exist_ok=False,
+            exist_ok=True,
         )
 
         save_environment(
@@ -815,3 +815,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

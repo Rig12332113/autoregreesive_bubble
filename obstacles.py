@@ -93,7 +93,7 @@ class Circle(Obstacle):
             torch.zeros_like(direction),
         )
 
-    def plot(self, ax: Axes, color="red", fill_opacity=-1):
+    def plot(self, ax: Axes, color="red", fill_opacity=0.6):
         alpha = fill_opacity if fill_opacity > 0 else 1
         circle = patches.Circle(
             self.center,
@@ -203,7 +203,7 @@ class Rectangle(Obstacle):
 
         return deriv
 
-    def plot(self, ax: Axes, color="red", fill_opacity=-1):
+    def plot(self, ax: Axes, color="red", fill_opacity=0.6):
         alpha = fill_opacity if fill_opacity > 0 else 1
         lower_left = self.center - self.half_extents
         width, height = 2 * self.half_extents

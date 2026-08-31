@@ -18,8 +18,8 @@ else:
 
 import matplotlib.pyplot as plt
 
-from obstacles import Circle, Rectangle
-from sdf import Boundary, Environment, SDF
+from environments.obstacles import Circle, Rectangle
+from environments.sdf import Boundary, Environment, SDF
 
 
 # =====================================================================

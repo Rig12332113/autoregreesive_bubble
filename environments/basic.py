@@ -1,5 +1,5 @@
-from obstacles import *
-from sdf import Boundary, Environment
+from .obstacles import *
+from .sdf import Boundary, Environment
 
 
 @define

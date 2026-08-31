@@ -31,7 +31,7 @@ import heapq
 import numpy as np
 from attrs import define, field
 
-from sdf import SDF
+from environments.sdf import SDF
 
 
 @define

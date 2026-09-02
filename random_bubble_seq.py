@@ -554,6 +554,27 @@ def save_environment(
         y=y_coordinates,
     )
 
+def reconstruct_environment(
+    environment_directory: Path,
+    bounds: tuple[float, float, float, float],
+):
+    with np.load(environment_directory / "environment.npz") as d:
+        obstacle_types = d["obstacle_types"]
+        obstacle_centers = d["obstacle_centers"]
+        obstacle_params = d["obstacle_parameters"]
+
+    obstacles = []
+    for i in range(len(obstacle_types)):
+        if obstacle_types[i] == 0:
+            obstacles.append(Circle(obstacle_centers[i], obstacle_params[i][0]))
+        else:
+            obstacles.append(Rectangle(obstacle_centers[i], obstacle_params[i]))
+
+    boundary = Boundary(*bounds)
+    env = Environment(boundary, obstacles)
+
+    return boundary, env, SDF(env, boundary), obstacles
+
 
 def save_paths(
     environment_directory: Path,

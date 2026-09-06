@@ -23,7 +23,7 @@ NUM_SCENES = 100
 NUM_PATH = 250
 
 OUTPUT_DIR = Path("hard_bubble_dataset")
-SDF_GRID_SIZE = 64
+SDF_GRID_SIZE = 256
 MAX_PATH_ATTEMPTS_PER_ENV = 400
 
 # Workspace.
@@ -801,7 +801,7 @@ def main() -> None:
         )
         environment_directory.mkdir(
             parents=True,
-            exist_ok=False,
+            exist_ok=True,
         )
 
         save_environment(
